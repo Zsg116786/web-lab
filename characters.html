@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>角色介绍 - 喜羊羊与灰太狼 · 羊村守护者</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 页头 -->
+    <header class="site-header">
+        <div class="wrap">
+            <h1>喜羊羊与灰太狼 · 羊村守护者</h1>
+            <p>一个分享《喜羊羊与灰太狼》角色、精彩片段的兴趣小站</p>
+        </div>
+    </header>
+
+    <!-- 全站导航 -->
+    <nav class="main-nav">
+        <div class="wrap">
+            <ul class="clearfix">
+                <li><a href="index.html">首页</a></li>
+                <!-- 面包屑式分隔符：只做视觉分隔，不参与页面跳转 -->
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li>
+                    <a href="characters.html" class="current">角色介绍</a>
+                    <!-- 二级下拉菜单：CSS 默认隐藏，悬停父 li 时展开 -->
+                    <ul class="sub">
+                        <li><a href="characters.html#heroes">羊村主角</a></li>
+                        <li><a href="characters.html#role-table">角色对照表</a></li>
+                    </ul>
+                </li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="episodes.html">精彩片段</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="contact.html">留言联系</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="login.html">登录</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <div class="page-title">
+            <h2>角色介绍</h2>
+        </div>
+
+        <div class="columns clearfix">
+            <div class="main-col">
+                <article>
+                    <p>羊村的小伙伴们各有不同的性格与本领，灰太狼则是草原上最执着的邻居。下面按大家熟悉的顺序，逐一介绍这些深受喜爱的角色。</p>
+                </article>
+
+                <!-- 角色画廊：ul + li + figure 结构，CSS 用浮动实现三列排布 -->
+                <section id="heroes">
+                    <ul class="gallery clearfix">
+                        <li>
+                            <figure data-name="喜羊羊 Weslie">
+                                <img src="images/xiyangyang.jpg" alt="戴蓝色铃铛项圈的喜羊羊" width="400" height="400">
+                                <h3>喜羊羊（Weslie）</h3>
+                                <p>机智勇敢的白羊，跑得飞快，总能在关键时刻想出好办法保护羊村。</p>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure data-name="美羊羊 Tibbie">
+                                <img src="images/meiyangyang.jpg" alt="戴粉色蝴蝶结的美羊羊" width="400" height="400">
+                                <h3>美羊羊（Tibbie）</h3>
+                                <p>爱美又善良的小羊，心灵手巧，最喜欢把羊村装扮得漂漂亮亮。</p>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure data-name="懒羊羊 Paddi">
+                                <img src="images/lanyangyang.jpg" alt="贪吃可爱的懒羊羊" width="400" height="400">
+                                <h3>懒羊羊（Paddi）</h3>
+                                <p>贪吃爱睡的开心果，看似懒散，遇到伙伴需要帮助时却非常可靠。</p>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure data-name="沸羊羊 Sparky">
+                                <img src="images/feiyangyang.jpg" alt="强壮热血的沸羊羊" width="400" height="400">
+                                <h3>沸羊羊（Sparky）</h3>
+                                <p>强壮热血的运动健将，性格直爽，总是第一个冲在守护羊村的前面。</p>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure data-name="暖羊羊 Jonie">
+                                <img src="images/nuanyangyang.jpg" alt="温柔体贴的暖羊羊" width="400" height="400">
+                                <h3>暖羊羊（Jonie）</h3>
+                                <p>温柔体贴的大姐姐，细心照顾大家，是羊村里最可靠的伙伴之一。</p>
+                            </figure>
+                        </li>
+                        <li>
+                            <figure data-name="灰太狼 Wolfy">
+                                <img src="images/huitailang.jpg" alt="戴红帽子的灰太狼" width="400" height="400">
+                                <h3>灰太狼（Wolfy）</h3>
+                                <p>住在狼堡的灰狼，屡败屡战，最爱家人，口头禅是“我一定会回来的！”</p>
+                            </figure>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 角色对照表：用 rowspan 合并“阵营”单元格，表格仅用于数据展示 -->
+                <section id="role-table">
+                    <h3>角色对照表</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th colspan="4">《喜羊羊与灰太狼》主要角色对照表</th>
+                        </tr>
+                        <tr>
+                            <th>阵营</th>
+                            <th>角色</th>
+                            <th>种族</th>
+                            <th>角色特点</th>
+                        </tr>
+                        <tr>
+                            <td rowspan="5">羊村主角</td>
+                            <td>喜羊羊</td>
+                            <td>羊</td>
+                            <td>机智勇敢</td>
+                        </tr>
+                        <tr>
+                            <td>美羊羊</td>
+                            <td>羊</td>
+                            <td>美丽善良</td>
+                        </tr>
+                        <tr>
+                            <td>懒羊羊</td>
+                            <td>羊</td>
+                            <td>贪吃可爱</td>
+                        </tr>
+                        <tr>
+                            <td>沸羊羊</td>
+                            <td>羊</td>
+                            <td>强壮热血</td>
+                        </tr>
+                        <tr>
+                            <td>暖羊羊</td>
+                            <td>羊</td>
+                            <td>温柔体贴</td>
+                        </tr>
+                        <tr>
+                            <td>狼族</td>
+                            <td>灰太狼</td>
+                            <td>狼</td>
+                            <td>坚持不懈、爱家</td>
+                        </tr>
+                        <tr>
+                            <td>伙伴</td>
+                            <td>慢羊羊</td>
+                            <td>羊</td>
+                            <td>村长，智慧慈祥</td>
+                        </tr>
+                    </table>
+                </section>
+            </div>
+
+            <aside class="side-col">
+                <div class="side-box">
+                    <h2>小知识</h2>
+                    <ul>
+                        <li>青青草原是羊村与狼堡共同生活的地方。</li>
+                        <li>灰太狼最经典的台词是“我一定会回来的！”</li>
+                        <li>羊村伙伴们团结友爱，总能靠智慧化解一次次危机。</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <!-- 上一页 / 下一页导航 -->
+        <nav class="pager clearfix">
+            <a href="index.html">← 返回首页</a>
+            <a class="next" href="episodes.html">下一页：精彩片段 →</a>
+        </nav>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <p>© 2026 喜羊羊与灰太狼主题兴趣小站 · 仅供 Web 编程课程作业使用 · 守护青青草原</p>
+    </footer>
+
+</body>
+</html>

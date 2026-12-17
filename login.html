@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>登录 - 喜羊羊与灰太狼 · 羊村守护者</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 页头 -->
+    <header class="site-header">
+        <div class="wrap">
+            <h1>喜羊羊与灰太狼 · 羊村守护者</h1>
+            <p>一个分享《喜羊羊与灰太狼》角色、精彩片段的兴趣小站</p>
+        </div>
+    </header>
+
+    <!-- 全站导航 -->
+    <nav class="main-nav">
+        <div class="wrap">
+            <ul class="clearfix">
+                <li><a href="index.html">首页</a></li>
+                <!-- 面包屑式分隔符：只做视觉分隔，不参与页面跳转 -->
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li>
+                    <a href="characters.html">角色介绍</a>
+                    <!-- 二级下拉菜单：CSS 默认隐藏，悬停父 li 时展开 -->
+                    <ul class="sub">
+                        <li><a href="characters.html#heroes">羊村主角</a></li>
+                        <li><a href="characters.html#role-table">角色对照表</a></li>
+                    </ul>
+                </li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="episodes.html">精彩片段</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="contact.html">留言联系</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="login.html" class="current">登录</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <div class="page-title">
+            <h2>羊村通行证登录</h2>
+        </div>
+
+        <div class="columns clearfix">
+            <div class="main-col">
+                <article>
+                    <p>登录后即可参与本站互动。本页面为课程练习演示，账号信息不会真正发送到服务器，请使用下方提供的演示账号体验。</p>
+                </article>
+
+                <!-- 登录表单：required/minlength/pattern 做浏览器原生校验；不上传数据 -->
+                <form id="loginForm" class="form-box login-box" action="#" method="post">
+                    <div class="form-group">
+                        <label for="username">用户名 *</label>
+                        <input type="text" id="username" name="username" required minlength="2" maxlength="16" pattern="[A-Za-z0-9_]{2,16}" autocomplete="username" placeholder="2-16 位字母、数字或下划线">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">密码 *</label>
+                        <input type="password" id="password" name="password" required minlength="6" maxlength="16" pattern="[A-Za-z0-9]{6,16}" autocomplete="current-password" placeholder="6-16 位字母或数字">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userType">身份 *</label>
+                        <select id="userType" name="userType" required>
+                            <option value="" disabled selected>请选择你的身份</option>
+                            <option value="village">羊村小伙伴</option>
+                            <option value="wolf">狼族邻居</option>
+                            <option value="guest">草原游客</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox-row">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">记住我的身份</label>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn">登录</button>
+                        <button type="reset" class="btn">重置表单</button>
+                    </div>
+                </form>
+
+                <p class="demo-tip">演示账号：<strong>xiyangyang</strong>，密码：<strong>123456</strong>。</p>
+            </div>
+
+            <aside class="side-col">
+                <div class="side-box">
+                    <h2>登录说明</h2>
+                    <ul>
+                        <li>本模块仅用于课程作业演示，不保存或上传任何账号信息。</li>
+                        <li>带 <strong>*</strong> 的项目为必填项，格式不正确时浏览器会给出提示。</li>
+                        <li>还没有账号？先去<a href="contact.html">留言联系</a>页面和我们打个招呼吧。</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <!-- 上一页 / 返回首页导航 -->
+        <nav class="pager clearfix">
+            <a href="contact.html">← 上一页：留言联系</a>
+            <a class="next" href="index.html">返回首页 →</a>
+        </nav>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <p>© 2026 喜羊羊与灰太狼主题兴趣小站 · 仅供 Web 编程课程作业使用 · 守护青青草原</p>
+    </footer>
+
+</body>
+</html>

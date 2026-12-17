@@ -1,0 +1,412 @@
+/* ==========================================================
+   喜羊羊与灰太狼主题站点 · 全站共用样式表
+   配色方案：
+   主色  #3fa447（草绿，用于页头、标题、按钮）
+   深色  #2f7d4f（深绿，用于导航、页脚）
+   辅助色 #ffd166（暖黄，用于当前导航、hover 反馈）
+   ========================================================== */
+/* 用变量集中管理主题样式值，修改一处即可影响全站 */
+:root {
+    --green: #3fa447;
+    --green-dark: #2f7d4f;
+    --green-deep: #256640;
+    --orange: #f5a623;
+    --yellow: #ffd166;
+    --cream: #f2fbef;
+    --ink: #2f4a3c;
+    --muted: #6b7f70;
+    --line: #cfe6c0;
+}
+/* ---------- 1. 全局与基础 ---------- */
+/* 清除浏览器默认间距，统一盒模型计算方式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* 让页面至少占满一屏，为页脚贴底做准备 */
+html {
+    height: 100%;
+}
+/* 全站基础字体、字号与行高；底部留白避免页脚遮挡正文 */
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+    background-color: var(--cream);
+    min-height: 100%;
+    position: relative;
+    padding-bottom: 70px;
+}
+/* 固定内容宽度并水平居中 */
+.wrap {
+    width: 1000px;
+    margin: 0 auto;
+}
+/* 图片自适应容器宽度，防止撑破布局 */
+img {
+    max-width: 100%;
+    border: 0;
+}
+a {
+    color: var(--green-dark);
+}
+/* 去掉列表默认圆点，导航与卡片样式自行控制 */
+ul {
+    list-style: none;
+}
+/* 清浮动：父元素包含浮动子元素时调用，防止侧栏压住页脚 */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+/* ---------- 2. 页头与导航 ---------- */
+/* 渐变背景与内边距构成页头视觉区域 */
+.site-header {
+    background: linear-gradient(135deg, #3fa447, #2f9e6e);
+    color: #ffffff;
+    padding: 26px 0;
+}
+/* 字间距与文字阴影突出站点标题 */
+.site-header h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.12);
+}
+.site-header p {
+    color: #e9fbe6;
+    margin-top: 6px;
+}
+.main-nav {
+    background-color: var(--green-dark);
+}
+/* 一级导航左浮动排成一行；relative 为二级下拉菜单定位提供参照 */
+.main-nav ul li {
+    float: left;
+    position: relative;
+}
+/* 面包屑式分隔符；aria-hidden 让读屏器忽略纯装饰字符 */
+.main-nav .nav-sep {
+    padding: 12px 8px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 14px;
+    line-height: 27px;
+    cursor: default;
+}
+/* 链接块级化扩大点击区域，transition 配合 hover 过渡 */
+.main-nav a {
+    display: block;
+    padding: 12px 24px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.main-nav a:hover {
+    background-color: var(--yellow);
+    color: var(--ink);
+}
+/* 当前页面高亮：每个页面在对应导航项上加 class="current" */
+.main-nav .current {
+    background-color: var(--orange);
+    color: #ffffff;
+    font-weight: bold;
+}
+/* 二级下拉菜单：默认隐藏，鼠标悬停在一级栏目上时展开 */
+.main-nav .sub {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 170px;
+    background-color: var(--green-dark);
+    z-index: 10;
+}
+.main-nav li:hover .sub {
+    display: block;
+}
+.main-nav .sub a {
+    padding: 10px 16px;
+}
+/* ---------- 3. 首页两列布局 ---------- */
+/* 主栏占 66%，侧栏占 30%，用浮动实现两列布局 */
+.columns {
+    padding: 24px 0;
+}
+.main-col {
+    float: left;
+    width: 66%;
+}
+.side-col {
+    float: right;
+    width: 30%;
+}
+/* 侧栏模块统一圆角边框与内边距 */
+.side-box {
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+.side-box h2 {
+    font-size: 18px;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+.side-box ul li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+}
+/* 列表最后一项去掉底部分隔线 */
+.side-box ul li:last-child {
+    border-bottom: none;
+}
+/* ---------- 4. 头图、卡片与画廊 ---------- */
+/* 头图圆角裁切并添加投影 */
+.hero {
+    margin: 20px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(47, 125, 79, 0.18);
+}
+/* 头图铺满容器并按比例缩放 */
+.hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.card-list {
+    margin-top: 18px;
+}
+/* 三列浮动卡片，最后一个卡片去掉右外边距 */
+.card {
+    float: left;
+    width: 31.3%;
+    margin-right: 3%;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+}
+.card:last-child {
+    margin-right: 0;
+}
+.card h3 {
+    font-size: 18px;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+}
+/* 角色画廊：ul + li 结构，CSS 用浮动实现三列排布 */
+.gallery {
+    margin-top: 18px;
+}
+.gallery li {
+    float: left;
+    width: 31.3%;
+    margin-right: 3%;
+    margin-bottom: 24px;
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+}
+/* 每行第三个卡片去掉右外边距 */
+.gallery li:nth-child(3n) {
+    margin-right: 0;
+}
+/* 每张卡片相对定位，作为浮层定位的参照 */
+.gallery figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+/* object-fit: contain 保证竖版角色图完整显示 */
+.gallery img {
+    width: 180px;
+    height: 220px;
+    margin: 0 auto;
+    border-radius: 8px;
+    object-fit: contain;
+    background-color: #f4f8f1;
+}
+/* 悬停浮层：默认隐藏，移入卡片时在图片底部显示角色名 */
+.gallery figure::after {
+    content: attr(data-name);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 8px 0;
+    background-color: rgba(47, 125, 79, 0.85);
+    color: #ffffff;
+    font-size: 15px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.gallery figure:hover::after {
+    opacity: 1;
+}
+.gallery h3 {
+    font-size: 18px;
+    color: var(--green-dark);
+    margin: 10px 0 6px;
+}
+.gallery p {
+    font-size: 14px;
+    color: var(--muted);
+}
+/* ---------- 5. 表格（仅用于数据展示） ---------- */
+/* 合并单元格边框；偶数行通过伪类实现斑马纹 */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin: 18px 0;
+}
+.data-table th,
+.data-table td {
+    border: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+}
+.data-table th {
+    background-color: var(--green-dark);
+    color: #ffffff;
+}
+.data-table tr:nth-child(even) td {
+    background-color: #eef9e9;
+}
+/* ---------- 6. 表单 ---------- */
+/* 表单容器统一圆角、边框与内边距 */
+.form-box {
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 18px;
+}
+.form-group {
+    margin-bottom: 18px;
+}
+/* 标签独占一行，方便与控件对齐 */
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+/* 所有输入控件统一样式并继承页面字体 */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+/* 文本域固定高度并允许纵向拉伸 */
+.form-group textarea {
+    height: 110px;
+    resize: vertical;
+}
+.form-tip {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+/* 按钮统一点击区域，transition 实现 hover 过渡 */
+.btn {
+    background-color: var(--green);
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover {
+    background-color: var(--orange);
+    color: #ffffff;
+}
+/* ---------- 7. 登录模块 ---------- */
+/* 登录表单限制最大宽度，并用投影突出显示 */
+.login-box {
+    max-width: 560px;
+    box-shadow: 0 6px 16px rgba(47, 125, 79, 0.12);
+}
+.checkbox-row {
+    overflow: hidden;
+}
+.checkbox-row input[type="checkbox"]{
+    float:left;
+    margin-right:8px;
+    margin-top:3px;
+    width: auto;
+}
+.checkbox-row label {
+    overflow:hidden;
+    margin-bottom: 0;
+    font-weight: normal;
+}
+.demo-tip {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+/* ---------- 8. 多媒体、翻页与页脚 ---------- */
+/* 视频容器沿用卡片式圆角边框 */
+.media-box {
+    background-color: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 18px 0;
+}
+/* 视频宽度自适应容器，保持原始比例 */
+.media-box video {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+}
+/* 内页标题统一上下间距 */
+.page-title {
+    margin: 10px 0 18px;
+}
+.page-title h2 {
+    font-size: 24px;
+    color: var(--green-dark);
+}
+/* 翻页区域用顶部边框与正文分隔 */
+.pager {
+    margin: 24px 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+}
+.pager a {
+    text-decoration: none;
+}
+/* “下一页”链接右浮动，与左侧链接分列两端 */
+.pager .next {
+    float: right;
+}
+/* 页脚绝对定位贴底，横跨整页并居中显示 */
+.site-footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    clear: both;
+    background-color: var(--green-deep);
+    color: #eeeeee;
+    text-align: center;
+    padding: 18px 0;
+    font-size: 14px;
+}

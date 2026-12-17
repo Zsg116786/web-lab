@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>喜羊羊与灰太狼 · 羊村守护者 - 首页</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 页头 -->
+    <header class="site-header">
+        <div class="wrap">
+            <h1>喜羊羊与灰太狼 · 羊村守护者</h1>
+            <p>一个分享《喜羊羊与灰太狼》角色、精彩片段的兴趣小站</p>
+        </div>
+    </header>
+
+    <!-- 全站导航 -->
+    <nav class="main-nav">
+        <div class="wrap">
+            <ul class="clearfix">
+                <li><a href="index.html" class="current">首页</a></li>
+                <!-- 面包屑式分隔符：只做视觉分隔，不参与页面跳转 -->
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li>
+                    <a href="characters.html">角色介绍</a>
+                    <!-- 二级下拉菜单：CSS 默认隐藏，悬停父 li 时展开 -->
+                    <ul class="sub">
+                        <li><a href="characters.html#heroes">羊村主角</a></li>
+                        <li><a href="characters.html#role-table">角色对照表</a></li>
+                    </ul>
+                </li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="episodes.html">精彩片段</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="contact.html">留言联系</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="login.html">登录</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主体内容：左侧主栏目 + 右侧侧栏 -->
+    <main class="wrap">
+        <!-- 首页头图：引用 images 目录中的本地图片 -->
+        <section class="hero">
+            <img src="images/heying.jpg" alt="青青草原上羊村小羊与灰太狼的卡通合影" width="1200" height="500">
+        </section>
+
+        <div class="columns clearfix">
+            <div class="main-col">
+                <article>
+                    <h2>欢迎来到青青草原</h2>
+                    <p>《喜羊羊与灰太狼》讲述了<strong>喜羊羊</strong>带领羊村伙伴们守护青青草原，与灰太狼斗智斗勇的故事。喜羊羊机智勇敢，美羊羊美丽善良，懒羊羊贪吃可爱，沸羊羊强壮热血，暖羊羊温柔体贴，慢羊羊村长充满智慧。另一边，灰太狼虽然总想抓羊，却也和红太狼、小灰灰有着温暖的家庭。</p>
+                    <p>本站面向喜欢《喜羊羊与灰太狼》的同学与观众，用简洁的页面整理主要角色、经典剧情和精彩片段，方便新观众快速了解、老观众回味重温。全站共五个页面，导航栏可以在各页面之间互相跳转。</p>
+                </article>
+
+                <section>
+                    <h2>本站栏目</h2>
+                    <!-- 三列卡片：float 布局与外边距由 .card 类控制 -->
+                    <ul class="card-list clearfix">
+                        <li class="card">
+                            <h3>角色介绍</h3>
+                            <p>认识喜羊羊、美羊羊、懒羊羊等羊村伙伴，也来了解灰太狼一家。</p>
+                            <p><a href="characters.html">查看介绍 →</a></p>
+                        </li>
+                        <li class="card">
+                            <h3>精彩片段</h3>
+                            <p>回顾经典篇章，观看本站宣传短片。</p>
+                            <p><a href="episodes.html">前往观看 →</a></p>
+                        </li>
+                        <li class="card">
+                            <h3>留言联系</h3>
+                            <p>写下你最喜欢的小羊或狼，订阅本站更新，与其他动画迷交流。</p>
+                            <p><a href="contact.html">我要留言 →</a></p>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <aside class="side-col">
+                <div class="side-box">
+                    <h2>羊村伙伴</h2>
+                    <ul>
+                        <li>喜羊羊 —— 机智勇敢</li>
+                        <li>美羊羊 —— 美丽善良</li>
+                        <li>懒羊羊 —— 贪吃可爱</li>
+                        <li>沸羊羊 —— 强壮热血</li>
+                        <li>暖羊羊 —— 温柔体贴</li>
+                        <li>灰太狼 —— 坚持不懈</li>
+                    </ul>
+                </div>
+                <div class="side-box">
+                    <h2>本站说明</h2>
+                    <ul>
+                        <li>课程静态网页练习作品</li>
+                        <li>页面之间均使用相对路径跳转</li>
+                        <li>图片、视频存放在本地目录</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <p>© 2026 喜羊羊与灰太狼主题兴趣小站 · 仅供 Web 编程课程作业使用 · 守护青青草原</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>精彩片段 - 喜羊羊与灰太狼 · 羊村守护者</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 页头 -->
+    <header class="site-header">
+        <div class="wrap">
+            <h1>喜羊羊与灰太狼 · 羊村守护者</h1>
+            <p>一个分享《喜羊羊与灰太狼》角色、精彩片段的兴趣小站</p>
+        </div>
+    </header>
+
+    <!-- 全站导航 -->
+    <nav class="main-nav">
+        <div class="wrap">
+            <ul class="clearfix">
+                <li><a href="index.html">首页</a></li>
+                <!-- 面包屑式分隔符：只做视觉分隔，不参与页面跳转 -->
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li>
+                    <a href="characters.html">角色介绍</a>
+                    <!-- 二级下拉菜单：CSS 默认隐藏，悬停父 li 时展开 -->
+                    <ul class="sub">
+                        <li><a href="characters.html#heroes">羊村主角</a></li>
+                        <li><a href="characters.html#role-table">角色对照表</a></li>
+                    </ul>
+                </li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="episodes.html" class="current">精彩片段</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="contact.html">留言联系</a></li>
+                <li class="nav-sep" aria-hidden="true">&gt;</li>
+                <li><a href="login.html">登录</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="wrap">
+        <div class="page-title">
+            <h2>精彩片段</h2>
+        </div>
+
+        <div class="columns clearfix">
+            <div class="main-col">
+                <article>
+                    <p>《喜羊羊与灰太狼》围绕羊村守护青青草原的日常展开，小羊们在欢笑与冒险中学会团结、勇敢和包容。下面是本站准备的宣传短片，可直接在页面内播放。</p>
+                </article>
+
+                <!-- 视频：controls 提供播放控件，poster 指定暂停时显示的封面 -->
+                <section class="media-box">
+                    <h3>羊村宣传短片</h3>
+                    <video controls poster="images/heying.jpg" width="1280" height="720">
+                        <source src="media/promo.mp4" type="video/mp4">
+                        您的浏览器不支持 video 标签，请更换浏览器后观看。
+                    </video>
+                </section>
+
+                <!-- 主要篇章一览：表格仅用于数据展示，不使用表格做页面布局 -->
+                <section>
+                    <h3>主要篇章一览</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th colspan="3">《喜羊羊与灰太狼》主要篇章与剧情</th>
+                        </tr>
+                        <tr>
+                            <th>系列</th>
+                            <th>主要篇章</th>
+                            <th>剧情简介</th>
+                        </tr>
+                        <tr>
+                            <td>第一系列</td>
+                            <td>羊村保卫战</td>
+                            <td>灰太狼屡次想抓羊，喜羊羊和伙伴们用智慧守护羊村。</td>
+                        </tr>
+                        <tr>
+                            <td>第二系列</td>
+                            <td>羊羊运动会</td>
+                            <td>草原运动会召开，小羊们在比赛中收获友谊与成长。</td>
+                        </tr>
+                        <tr>
+                            <td>第三系列</td>
+                            <td>奇思妙想</td>
+                            <td>发明与冒险不断，羊村伙伴用创意解决草原上的新问题。</td>
+                        </tr>
+                    </table>
+                </section>
+            </div>
+
+            <aside class="side-col">
+                <div class="side-box">
+                    <h2>观看提示</h2>
+                    <ul>
+                        <li>点击视频下方的控件即可播放、暂停与调节音量。</li>
+                        <li>短片封面为暂停时显示的画面。</li>
+                        <li>正版剧集请通过官方授权平台观看。</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <!-- 上一页 / 下一页导航 -->
+        <nav class="pager clearfix">
+            <a href="characters.html">← 上一页：角色介绍</a>
+            <a class="next" href="contact.html">下一页：留言联系 →</a>
+        </nav>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <p>© 2026 喜羊羊与灰太狼主题兴趣小站 · 仅供 Web 编程课程作业使用 · 守护青青草原</p>
+    </footer>
+
+</body>
+</html>
